@@ -1,0 +1,69 @@
+/*
+  VOICE   playful, sunny, confident — a snack brand you grin at
+  IDEA    the Mocho counter display box: blue doodle card, yellow lightning streak, sticker logo
+  PICTURE real packs floating in a 3D stage with drawn croissants and cupcakes at different depths
+  COLOUR  box blue dominant, sticker yellow support, maroon outline accent; cream for calm sections
+  TYPE    Lilita One / Lalezar (chunky, like the logo) + Baloo Bhaijaan 2 for Latin & Arabic text
+*/
+:root {
+  color-scheme: light dark;
+
+  /* Brand palette — sampled from the packaging */
+  --blue: #1f95dc;
+  --blue-deep: #0d6fb3;
+  --blue-ink: #0a4778;
+  --navy: #1d2e6e;
+  --yellow: #ffd02b;
+  --yellow-deep: #f5b400;
+  --maroon: #6b2412;
+  --cream: #f7efe0;
+  --green: #2f8f3a;
+  --orange: #f28a1e;
+
+  /* Semantic surfaces */
+  --bg: var(--cream);
+  --surface: #fffaf1;
+  --ink: #1b1d33;
+  --ink-soft: #4a4c63;
+  --line: #e6d9c2;
+  --card-shadow: 0 24px 50px -24px rgb(29 46 110 / 0.45);
+
+  --font-display: 'Lilita One', 'Lalezar', system-ui, sans-serif;
+  --font-body: 'Baloo Bhaijaan 2', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-sm: 12px;
+  --radius: 22px;
+  --radius-lg: 32px;
+  --max: 1240px;
+  --gutter: max(5vw, 16px);
+  --header-h: 72px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Doodle pattern from the display box, as a reusable background */
+  --doodle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none' stroke='%23fff' stroke-opacity='.13' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M14 40c6-14 26-14 32 0-8-4-24-4-32 0zM22 37l4-9M30 35v-10M38 37l-4-9'/%3E%3Ccircle cx='100' cy='30' r='11'/%3E%3Cpath d='M94 27h12M96 33h8'/%3E%3Cpath d='M82 96l8-14 8 14z M80 96h20'/%3E%3Cpath d='M20 104c0-10 20-10 20 0v10H20z M24 104v10M30 104v10M36 104v10'/%3E%3Cpath d='M120 92l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z'/%3E%3Cpath d='M60 62h.1M126 60h.1M54 128h.1M8 74h.1'/%3E%3C/svg%3E");
+}
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #10163a;
+    --surface: #182050;
+    --ink: #f6f0e4;
+    --ink-soft: #c5c7df;
+    --line: #2b3570;
+    --card-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.7);
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #10163a;
+  --surface: #182050;
+  --ink: #f6f0e4;
+  --ink-soft: #c5c7df;
+  --line: #2b3570;
+  --card-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.7);
+}

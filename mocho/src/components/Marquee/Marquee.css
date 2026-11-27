@@ -1,0 +1,57 @@
+.marquee {
+  position: relative;
+  z-index: 2;
+  margin: -34px -2% 0;
+  padding: 16px 0;
+  background: var(--yellow);
+  color: var(--maroon);
+  border-block: 4px solid var(--maroon);
+  transform: rotate(-2deg);
+  overflow: hidden;
+  /* Lay the track out left-to-right in both languages so the loop math holds. */
+  direction: ltr;
+  box-shadow: 0 12px 30px -14px rgb(107 36 18 / 0.6);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+[dir='rtl'] .marquee__track {
+  animation-direction: reverse;
+}
+
+.marquee__run li {
+  unicode-bidi: isolate;
+}
+
+.marquee__run {
+  display: flex;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marquee__run li {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-inline-end: 28px;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  white-space: nowrap;
+}
+
+.marquee__run li:lang(ar),
+:lang(ar) .marquee__run li {
+  font-family: 'Lalezar', var(--font-display);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}

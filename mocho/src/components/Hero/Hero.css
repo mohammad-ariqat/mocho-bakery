@@ -1,0 +1,131 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: calc(var(--header-h) + clamp(24px, 5vw, 56px)) var(--gutter) clamp(56px, 7vw, 96px);
+  color: #fff;
+  background:
+    var(--doodle) 0 0 / 140px 140px,
+    radial-gradient(120% 90% at 80% 10%, #39acef 0%, var(--blue) 45%, var(--blue-deep) 100%);
+}
+
+/* The yellow + white lightning streak from the display box */
+.hero__streak {
+  position: absolute;
+  z-index: -1;
+  inset-inline: -10%;
+  bottom: 18%;
+  height: 120px;
+  background: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.9) 18%, var(--yellow) 60%, transparent 100%);
+  clip-path: polygon(0 70%, 55% 42%, 52% 58%, 100% 0, 100% 22%, 58% 66%, 61% 50%, 0 100%);
+  opacity: 0.85;
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  margin-bottom: 20px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--yellow);
+  font-weight: 800;
+}
+
+.hero__title {
+  display: grid;
+  font-size: clamp(2.7rem, 6.6vw, 5.2rem);
+  line-height: 0.98;
+  letter-spacing: 0.005em;
+  text-shadow: 0 4px 0 var(--blue-ink);
+}
+
+.hero__title-accent {
+  color: var(--yellow);
+  -webkit-text-stroke: 0.035em var(--maroon);
+  paint-order: stroke fill;
+  text-shadow: 0.05em 0.06em 0 var(--maroon);
+}
+
+:lang(ar) .hero__title {
+  line-height: 1.2;
+}
+
+.hero__lead {
+  max-width: 34em;
+  margin-top: 22px;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  color: rgb(255 255 255 / 0.92);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+[dir='rtl'] .hero__actions .btn svg {
+  transform: scaleX(-1);
+}
+
+.hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.hero__badges li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero__badges svg {
+  flex: none;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--maroon);
+}
+
+@media (max-width: 860px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero__visual {
+    order: -1;
+    max-width: 460px;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .hero__copy {
+    text-align: center;
+  }
+  .hero__lead {
+    margin-inline: auto;
+  }
+  .hero__actions,
+  .hero__badges {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero__actions .btn {
+    flex: 1 1 100%;
+  }
+}

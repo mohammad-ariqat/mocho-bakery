@@ -1,0 +1,179 @@
+.stage {
+  --rx: 0deg;
+  --ry: 0deg;
+  --px: 0;
+  --py: 0;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.02;
+  max-width: 620px;
+  margin-inline: auto;
+  perspective: 1400px;
+  perspective-origin: 50% 40%;
+}
+
+.stage__scene {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--rx) + 4deg)) rotateY(calc(var(--ry) - 8deg));
+  will-change: transform;
+}
+
+/* Yellow sun disc behind everything */
+.stage__sun {
+  position: absolute;
+  inset: 12% 10% 16%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3b0 0 8%, var(--yellow) 40%, var(--yellow-deep) 100%);
+  box-shadow: 0 0 0 14px rgb(255 208 43 / 0.25), 0 0 90px 10px rgb(255 208 43 / 0.45);
+  transform: translateZ(-160px) scale(1.15);
+}
+
+.stage__ring {
+  position: absolute;
+  inset: 4% 2% 8%;
+  border-radius: 50%;
+  border: 3px dashed rgb(255 255 255 / 0.4);
+  transform: translateZ(-100px) rotateX(64deg);
+  animation: stage-spin 40s linear infinite;
+}
+
+@keyframes stage-spin {
+  to {
+    transform: translateZ(-100px) rotateX(64deg) rotateZ(360deg);
+  }
+}
+
+/* ---------- Packs as thick cards ---------- */
+.pack {
+  position: absolute;
+  margin: 0;
+  transform-style: preserve-3d;
+  border-radius: 26px;
+  transition: transform 0.6s var(--ease-spring);
+}
+
+.pack img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  border: 6px solid #fff;
+  box-shadow: 0 40px 60px -30px rgb(5 30 70 / 0.75);
+  backface-visibility: hidden;
+}
+
+/* Back slab gives the card visible thickness when the scene turns */
+.pack__edge {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--edge, var(--navy));
+  transform: translateZ(-14px);
+  box-shadow: 0 0 0 2px rgb(0 0 0 / 0.08);
+}
+
+.pack__glare {
+  position: absolute;
+  inset: 6px;
+  border-radius: 20px;
+  pointer-events: none;
+  background: linear-gradient(
+    calc(115deg + var(--px) * 40deg),
+    transparent 30%,
+    rgb(255 255 255 / 0.38) 46%,
+    transparent 60%
+  );
+  mix-blend-mode: soft-light;
+  transform: translateZ(1px);
+}
+
+.pack--chocolate {
+  --edge: var(--navy);
+  width: 46%;
+  aspect-ratio: 760 / 1024;
+  left: 40%;
+  top: 9%;
+  transform: translateZ(70px) rotateZ(6deg) rotateY(-12deg);
+}
+
+.pack--zaatar {
+  --edge: var(--green);
+  width: 44%;
+  aspect-ratio: 768 / 1024;
+  left: 8%;
+  top: 18%;
+  transform: translateZ(-10px) rotateZ(-8deg) rotateY(16deg);
+}
+
+.stage:hover .pack--chocolate {
+  transform: translateZ(110px) rotateZ(3deg) rotateY(-8deg);
+}
+
+.stage:hover .pack--zaatar {
+  transform: translateZ(20px) rotateZ(-5deg) rotateY(12deg);
+}
+
+[dir='rtl'] .pack--chocolate { left: auto; right: 40%; }
+[dir='rtl'] .pack--zaatar { left: auto; right: 8%; }
+
+/* ---------- Floating pastries ---------- */
+.floater {
+  position: absolute;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.floater__bob {
+  animation: bob var(--bob-time, 6s) ease-in-out infinite;
+  animation-delay: var(--bob-delay, 0s);
+  filter: drop-shadow(0 18px 18px rgb(5 30 70 / 0.35));
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(4deg); }
+}
+
+.floater--croissant-a {
+  width: 34%;
+  left: -2%;
+  bottom: 8%;
+  transform: translateZ(160px) rotate(-14deg);
+  --bob-time: 5.5s;
+}
+
+.floater--croissant-b {
+  width: 20%;
+  right: 2%;
+  top: 2%;
+  transform: translateZ(-60px) rotate(22deg);
+  --bob-time: 7s;
+  --bob-delay: -2s;
+  opacity: 0.95;
+}
+
+.floater--spark { color: #fff; }
+.floater--spark-a { left: 6%; top: 6%; transform: translateZ(90px); --bob-time: 4s; }
+.floater--spark-b { left: 36%; top: 2%; transform: translateZ(40px); --bob-time: 5s; color: var(--yellow); }
+.floater--spark-c { right: 10%; top: 44%; transform: translateZ(180px); --bob-time: 4.6s; --bob-delay: -1.5s; }
+
+.stage__floor {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -2%;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(5 30 70 / 0.45), transparent);
+  transform: translateZ(-40px) rotateX(80deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage__ring,
+  .floater__bob {
+    animation: none;
+  }
+}

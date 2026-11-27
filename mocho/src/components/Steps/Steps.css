@@ -1,0 +1,84 @@
+.steps {
+  background: var(--bg);
+}
+
+.steps__title {
+  font-size: clamp(2rem, 4.6vw, 3.25rem);
+  text-align: center;
+  margin-bottom: clamp(36px, 5vw, 60px);
+}
+
+.steps__list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+/* Dashed path joining the steps */
+.steps__list::before {
+  content: '';
+  position: absolute;
+  top: 44px;
+  inset-inline: 16%;
+  border-top: 4px dashed var(--blue);
+  opacity: 0.45;
+}
+
+.steps__list li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 0 8px;
+}
+
+.steps__icon {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 28px;
+  background: var(--blue);
+  color: #fff;
+  border: 4px solid var(--blue-ink);
+  box-shadow: 0 8px 0 var(--blue-ink);
+  transform: rotate(calc(-6deg + var(--i) * 6deg));
+  transition: transform 0.4s var(--ease-spring);
+}
+
+.steps__list li:hover .steps__icon {
+  transform: rotate(0deg) translateY(-6px) scale(1.06);
+}
+
+.steps__list li:nth-child(2) .steps__icon {
+  background: var(--yellow);
+  color: var(--maroon);
+  border-color: var(--maroon);
+  box-shadow: 0 8px 0 var(--maroon);
+}
+
+.steps__list h3 {
+  margin-top: 14px;
+  font-size: 1.45rem;
+}
+
+.steps__list p {
+  max-width: 28ch;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 760px) {
+  .steps__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .steps__list::before {
+    display: none;
+  }
+}
